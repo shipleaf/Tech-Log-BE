@@ -9,6 +9,7 @@
 
 | 작업 상황 | 먼저 읽을 문서 |
 |-----------|----------------|
+| 새 코드 작업 시작 (계획서 작성 규칙) | [docs/exec-plans/README.md](docs/exec-plans/README.md) |
 | 전체 구조·모듈 경계·레이어 규칙이 궁금 | [docs/architecture/overview.md](docs/architecture/overview.md) |
 | "왜 이렇게 설계했지?" 의문 | [docs/architecture/decisions/](docs/architecture/decisions/) (ADR) |
 | 도메인 모델·테이블 관계 파악 | [docs/domain/erd.md](docs/domain/erd.md) |
@@ -41,9 +42,13 @@ docs/
 ├── guides/            # 반복 절차 레시피
 │   ├── local-setup.md
 │   └── db-migration.md
-└── ops/               # 운영
-    ├── environment.md
-    └── deployment.md
+├── ops/               # 운영
+│   ├── environment.md
+│   └── deployment.md
+└── exec-plans/        # 작업 1건당 계획서 1개
+    ├── README.md
+    ├── active/        # 진행 중
+    └── completed/     # 완료된 계획 보관
 ```
 
 ## 자료 성격 구분
