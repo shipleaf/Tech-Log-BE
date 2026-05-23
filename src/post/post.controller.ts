@@ -6,9 +6,11 @@ import {
   HttpStatus,
   Param,
   Post,
+  UseGuards,
 } from '@nestjs/common';
 import { PostResponseDto } from './dto/post-response.dto';
 import { SyncPostsDto } from './dto/sync-posts.dto';
+import { SyncSecretGuard } from './guards/sync-secret.guard';
 import { PostService } from './post.service';
 
 @Controller('posts')
@@ -22,6 +24,7 @@ export class PostController {
    */
   @Post('sync')
   @HttpCode(HttpStatus.OK)
+  @UseGuards(SyncSecretGuard)
   syncPosts(@Body() dto: SyncPostsDto): Promise<{ synced: number }> {
     return this.postService.syncPosts(dto.slugs);
   }

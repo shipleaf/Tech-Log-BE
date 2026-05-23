@@ -6,6 +6,7 @@ import {
   IsString,
   Max,
   Min,
+  MinLength,
   validateSync,
 } from 'class-validator';
 
@@ -48,6 +49,12 @@ class EnvVars {
   @IsString()
   @IsNotEmpty()
   DB_NAME: string;
+
+  // POST /posts/sync 의 공유 시크릿. MDX 발행 훅이 X-Sync-Secret 헤더로 보낸다.
+  // 짧은 값은 추측 공격에 약하므로 최소 32자 강제.
+  @IsString()
+  @MinLength(32)
+  SYNC_SECRET: string;
 }
 
 export function validateEnv(config: Record<string, unknown>): EnvVars {
