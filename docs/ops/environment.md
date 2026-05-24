@@ -13,6 +13,7 @@
 | `DB_USERNAME` | DB 접속 계정 | 예 | - |
 | `DB_PASSWORD` | DB 접속 비밀번호 (빈 값 허용) | 예 | - |
 | `DB_NAME` | 데이터베이스 이름 | 예 | - |
+| `SYNC_SECRET` | `POST /posts/sync` 공유 시크릿 (MDX 발행 훅과 공유). 32자 이상. | 예 | - |
 
 ## 관리 방식
 
